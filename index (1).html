@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Talk</title>
+<style>
+:root{--saffron:#ff9933;--green:#138808;--navy:#0b1f4b;--bg:#fafafa;--line:#e3e3e3}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:var(--bg);color:#111;max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:70px}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:12px 16px}
+.logo{font-size:24px;font-weight:800;background:linear-gradient(90deg,var(--saffron),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hdr-btn{font-size:22px;background:none;border:none;cursor:pointer}
+.stories{display:flex;gap:14px;overflow-x:auto;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line)}
+.story{text-align:center;font-size:12px;flex:0 0 auto;width:66px}
+.ring{width:62px;height:62px;border-radius:50%;padding:3px;background:linear-gradient(45deg,var(--saffron),#e1306c,var(--green));margin:0 auto 4px}
+.ring .av{width:100%;height:100%;border:2px solid #fff}
+.av{border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
+.post{background:#fff;border-bottom:1px solid var(--line);margin-bottom:8px}
+.post-h{display:flex;align-items:center;gap:10px;padding:10px 14px}
+.post-h .av{width:34px;height:34px;font-size:14px}
+.post-h b{font-size:14px}.post-h small{display:block;color:#777;font-size:11px}
+.pic{width:100%;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:90px;user-select:none;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}
+.acts{display:flex;gap:16px;padding:10px 14px 4px;font-size:24px}
+.acts span{cursor:pointer}
+.likes{padding:0 14px;font-weight:600;font-size:14px}
+.cap{padding:4px 14px;font-size:14px}
+.cmts{padding:0 14px;font-size:13px;color:#444}
+.cmt-in{display:flex;gap:8px;padding:8px 14px 12px}
+.cmt-in input{flex:1;border:1px solid var(--line);border-radius:20px;padding:8px 12px;font-size:14px;outline:none}
+.cmt-in button{border:none;background:none;color:#0095f6;font-weight:700;cursor:pointer}
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 0;font-size:24px}
+nav span{cursor:pointer}
+.view{display:none}.view.on{display:block}
+.prof{padding:20px 16px;text-align:center;background:#fff}
+.prof .av{width:90px;height:90px;font-size:36px;margin:0 auto 10px;background:linear-gradient(45deg,var(--saffron),var(--green))}
+.stats{display:flex;justify-content:space-around;margin:14px 0}
+.stats b{display:block;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:#fff}
+.grid div{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:40px;overflow:hidden}
+.grid img{width:100%;height:100%;object-fit:cover}
+.new{padding:16px;background:#fff}
+.new textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:15px;margin:10px 0;min-height:80px}
+.new button.main{width:100%;padding:12px;border:none;border-radius:10px;color:#fff;font-weight:700;font-size:16px;background:linear-gradient(90deg,var(--saffron),var(--green))}
+#preview{width:100%;border-radius:10px;margin-top:8px;display:none}
+footer{text-align:center;color:#888;font-size:12px;padding:16px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">India Talk</div>
+  <button class="hdr-btn" onclick="alert('Notifications jald aa rahe hain!')">🔔</button>
+</header>
+
+<!-- HOME -->
+<div id="home" class="view on">
+  <div class="stories" id="stories"></div>
+  <div id="feed"></div>
+  <footer>© 2026 India Talk · A Monitech product</footer>
+</div>
+
+<!-- SEARCH -->
+<div id="search" class="view">
+  <div style="padding:16px;background:#fff">
+    <input id="q" placeholder="Search karo..." style="width:100%;padding:10px 14px;border:1px solid var(--line);border-radius:20px;font-size:15px" oninput="doSearch()">
+  </div>
+  <div class="grid" id="sgrid"></div>
+</div>
+
+<!-- NEW POST -->
+<div id="newpost" class="view">
+  <div class="new">
+    <b style="font-size:18px">Nayi Post</b>
+    <input type="file" id="file" accept="image/*" style="display:block;margin-top:12px" onchange="showPrev()">
+    <img id="preview" alt="">
+    <textarea id="caption" placeholder="Caption likho..."></textarea>
+    <button class="main" onclick="addPost()">Post karo</button>
+  </div>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="view">
+  <div class="prof">
+    <div class="av">S</div>
+    <b style="font-size:18px">@suraj</b>
+    <p style="color:#666;font-size:13px;margin-top:4px">Founder, Monitech 🇮🇳</p>
+    <div class="stats">
+      <div><b id="pc">0</b>Posts</div>
+      <div><b>120</b>Followers</div>
+      <div><b>85</b>Following</div>
+    </div>
+  </div>
+  <div class="grid" id="pgrid"></div>
+</div>
+
+<nav>
+  <span onclick="go('home')">🏠</span>
+  <span onclick="go('search')">🔍</span>
+  <span onclick="go('newpost')">➕</span>
+  <span onclick="go('profile')">👤</span>
+</nav>
+
+<script>
+const grads=["linear-gradient(135deg,#ff9933,#ffcc80)","linear-gradient(135deg,#138808,#81c784)","linear-gradient(135deg,#0b1f4b,#5c6bc0)","linear-gradient(135deg,#e1306c,#ff8a65)","linear-gradient(135deg,#7b1fa2,#ba68c8)"];
+const people=[["Aarav","A"],["Priya","P"],["Rohan","R"],["Sneha","S"],["Kabir","K"]];
+const defaultPosts=[
+ {user:"Aarav",emoji:"🕌",cap:"Taj Mahal ki subah ❤️ #India",likes:124,liked:false,cmts:["Waah! 😍"]},
+ {user:"Priya",emoji:"🍛",cap:"Ghar ka khana, sabse best 😋",likes:98,liked:false,cmts:[]},
+ {user:"Rohan",emoji:"🏏",cap:"Match ka maza alag hi hai 🇮🇳",likes:210,liked:false,cmts:["Zabardast!"]},
+ {user:"Sneha",emoji:"🪔",cap:"Diwali vibes ✨",likes:156,liked:false,cmts:[]},
+ {user:"Kabir",emoji:"🏔️",cap:"Himalaya bula raha hai...",likes:87,liked:false,cmts:[]}
+];
+let posts=[];
+try{posts=JSON.parse(localStorage.getItem("it_posts")||"null")||defaultPosts}catch(e){posts=defaultPosts}
+function save(){try{localStorage.setItem("it_posts",JSON.stringify(posts))}catch(e){}}
+function colorFor(n){return grads[n.charCodeAt(0)%grads.length]}
+
+function renderStories(){
+  document.getElementById("stories").innerHTML=people.map(p=>
+   `<div class="story"><div class="ring"><div class="av" style="background:${colorFor(p[0])};height:100%">${p[1]}</div></div>${p[0]}</div>`).join("");
+}
+function picHTML(p,i){
+  return p.img?`<img src="${p.img}" alt="">`:p.emoji;
+}
+function renderFeed(){
+  document.getElementById("feed").innerHTML=posts.map((p,i)=>`
+   <div class="post">
+    <div class="post-h"><div class="av" style="background:${colorFor(p.user)}">${p.user[0]}</div><div><b>${p.user}</b><small>India</small></div></div>
+    <div class="pic" style="background:${colorFor(p.user+i)}" ondblclick="like(${i})">${picHTML(p,i)}</div>
+    <div class="acts"><span onclick="like(${i})">${p.liked?"❤️":"🤍"}</span><span onclick="document.getElementById('c${i}').focus()">💬</span><span onclick="share(${i})">📤</span></div>
+    <div class="likes">${p.likes} likes</div>
+    <div class="cap"><b>${p.user}</b> ${esc(p.cap)}</div>
+    <div class="cmts">${p.cmts.map(c=>`<div><b>you</b> ${esc(c)}</div>`).join("")}</div>
+    <div class="cmt-in"><input id="c${i}" placeholder="Comment likho..."><button onclick="comment(${i})">Post</button></div>
+   </div>`).join("");
+  document.getElementById("pc").textContent=posts.filter(p=>p.mine).length;
+  renderGrid("pgrid",posts.filter(p=>p.mine));
+}
+function renderGrid(id,list){
+  document.getElementById(id).innerHTML=list.map(p=>`<div style="background:${colorFor(p.user+p.cap)}">${p.img?`<img src="${p.img}">`:p.emoji}</div>`).join("");
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function like(i){const p=posts[i];p.liked=!p.liked;p.likes+=p.liked?1:-1;save();renderFeed()}
+function comment(i){const el=document.getElementById("c"+i);const v=el.value.trim();if(!v)return;posts[i].cmts.push(v);save();renderFeed()}
+function share(i){const t="India Talk par dekho: "+posts[i].cap;if(navigator.share){navigator.share({title:"India Talk",text:t,url:location.href})}else{alert("Share link copy karo: "+location.href)}}
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.remove("on"));document.getElementById(id).classList.add("on");if(id==="search")doSearch();window.scrollTo(0,0)}
+function showPrev(){const f=document.getElementById("file").files[0];if(!f)return;const r=new FileReader();r.onload=e=>{const img=document.getElementById("preview");img.src=e.target.result;img.style.display="block"};r.readAsDataURL(f)}
+function addPost(){
+  const cap=document.getElementById("caption").value.trim();
+  const img=document.getElementById("preview");
+  const hasImg=img.style.display==="block";
+  if(!cap&&!hasImg){alert("Photo ya caption daalo");return}
+  posts.unshift({user:"suraj",emoji:"📸",cap:cap||"",likes:0,liked:false,cmts:[],mine:true,img:hasImg?img.src:null});
+  save();
+  document.getElementById("caption").value="";img.style.display="none";document.getElementById("file").value="";
+  renderFeed();go("home");
+}
+function doSearch(){
+  const q=document.getElementById("q").value.toLowerCase();
+  renderGrid("sgrid",posts.filter(p=>!q||p.cap.toLowerCase().includes(q)||p.user.toLowerCase().includes(q)));
+}
+renderStories();renderFeed();
+</script>
+</body>
+</html>
